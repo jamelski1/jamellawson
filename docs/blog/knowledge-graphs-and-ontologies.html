@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge graphs and ontologies, applied to my own work | Jamel L. Lawson</title>
+    <meta name="description" content="FAIR data, how knowledge graphs and ontologies help agents share and reason, and a small knowledge graph and ontology built from my own projects, Vibe Agent and CAMEL.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
+        .triples { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; color: var(--text-secondary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; line-height: 1.9; margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+        .refs p { font-size: 15px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main">
+    <div class="showcase-wrap">
+        <a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+
+        <div class="showcase-head">
+            <span class="research-status">Knowledge Graphs</span>
+            <h1 class="showcase-title">Knowledge graphs and ontologies, applied to my own work</h1>
+            <p class="post-meta">December 2, 2026</p>
+            <p class="showcase-lede">This started as a discussion post for my SENG 691 course, answering three questions about FAIR data, agents, and knowledge graphs. Every example in it is one of my own projects, and it ends with a small knowledge graph and ontology I built that has Vibe Agent and CAMEL in it, so I am publishing it here as well.</p>
+        </div>
+
+        <figure class="post-figure">
+            <img src="../assets/blog-knowledge-graph.png" alt="Knowledge graph for a small ontology of AI, agents, and software engineering: Discipline, Agent, and Artifact classes, with subfieldOf, studies, develops, generates, describes, and actsIn relations, and Vibe Agent and CAMEL as individuals">
+            <figcaption>The knowledge graph from the third part below: three classes, six relations, and my own two projects placed inside the vocabulary.</figcaption>
+        </figure>
+
+        <div class="showcase-block">
+            <h2>FAIR data, including commercial data</h2>
+            <p>Poole and Mackworth argue that provenance, where data came from and how it was manipulated, can be the difference between a good prediction and nonsense. I see that difference in my own work. I am building Vibe Agent, my final project for IS 809 Computational Methods, a system that generates a map of a software repository, its modules, functions, and the relations between them, so coding agents can look up a codebase's structure instead of guessing at it. The hosted version, deployed on Render with a Postgres database, stores each map keyed to the repository and to the exact commit it was built from. That key is provenance. A map built from last month's commit, applied to this week's code, produces confident and wrong answers. It is exactly the failure Poole and Mackworth describe, and the system only works because the lineage is recorded as metadata and travels with the data.</p>
+            <p>My research showed me the other side. In a recent audit of 46 published papers on bias in code generation, Dr. Sampath, my advisor and coauthor, and I found 32 that relied on code to extract data from text. Only one of the 32 reported how often that extraction actually succeeded. When we tried to reproduce the published results, the missing provenance was usually why we could not. Wilkinson et al. (2016) wrote the FAIR principles for this situation: data should be Findable through unique persistent identifiers, Accessible through free and open protocols with metadata that survives the data itself, Interoperable through formal knowledge representation languages and ontologies, and Reusable through rich metadata, including provenance, under an appropriate license.</p>
+            <p>FAIR should apply to commercial data too, because commercial data does not stay in one place. A model trained on purchased data ends up making decisions about people, and if the lineage is unknown, nobody can audit the decision. Datasets get resold and recombined, and every handoff without metadata compounds the uncertainty. Always following FAIR has real costs, though. Documenting provenance is continuing labor, not a one time task, and for commercial data there is a genuine tension with Accessible and Reusable, since a company may have legal or competitive reasons to restrict access. An absolute rule would likely produce uneven compliance: large organizations doing FAIR properly, small ones producing checkbox metadata that satisfies the letter and not the purpose.</p>
+            <p>Applying FAIR only in selected domains fails for the mirror image reason. Data crosses domain boundaries constantly. A model trained on research data ships in a commercial product, and commercial telemetry ends up in a published study, so if only one side kept provenance, the chain breaks exactly at the handoff, which is where errors and bias are hardest to detect. Domain by domain metadata practices also defeat Interoperable. My conclusion: the principles should be universal, while the depth of implementation is graded. Identifiers and provenance everywhere. Access and licensing terms that vary with sensitivity.</p>
+        </div>
+
+        <div class="showcase-block">
+            <h2>How knowledge graphs and ontologies help agents</h2>
+            <p>A knowledge graph stores facts as triples, (subject, predicate, object). An ontology fixes the vocabulary behind them: the classes, the relations, and the rules for combining them. Vibe Agent is a small, practical version of the idea. A coding agent dropped into an unfamiliar repository has the same problem an agent in this module has with an unfamiliar world: it does not know what exists, or how the pieces connect. Without a map, the agents I evaluate spend most of their effort exploring, reading files they do not need and missing the ones they do. With the repository as structured metadata, modules as nodes and calls and dependencies as relations, the same agent queries for exactly the function it needs. The representation does the communicating. In the evaluation I ran for IS 809, a frontier Claude model, Haiku, and a local qwen3:14b all worked from the same map because the vocabulary is fixed and explicit, the same way two systems sharing an IRI for a concept exchange meaning instead of just strings.</p>
+            <p>CAMEL, the multi agent system I am building with Jaspreet Kaur and Rediat Mulualem, my Group 3 teammates in SENG 691, shows the sharing side. Several agents work inside one playground and coordinate through shared, structured session state rather than through each other's raw output. When that state has a defined shape, an agent can resume a session another agent started, because both read the same representation of what has happened so far.</p>
+            <p>The reasoning benefit comes from the ontology stating facts about the representation itself. If partOf is transitive, then from (engine, partOf, car) and (car, partOf, fleet) a reasoner derives (engine, partOf, fleet) without anyone storing that triple. Repository maps have the same shape: if a function calls a helper and the helper touches the database layer, a dependency query surfaces that two step connection without anyone writing it down. Subclass axioms work the same way, since whatever holds for a class is inherited by its subclasses and their members. The open world assumption also fits agents working with incomplete information, because a missing fact is unknown rather than false. The cost is real. Building and maintaining the ontology is work, and two ontologies that disagree can be harder to reconcile than two databases.</p>
+            <p>At work I use Palantir's Maven system, and Palantir builds its whole approach around what it calls an ontology. In practice, what I see is operational objects, units, equipment, locations, and reports, connected by links, so selecting one object surfaces everything related to it. I will be honest: most days it feels like a very well organized database with a graph interface, and the word ontology feels forced to me, closer to branding for a data model than to the description logic in this module. I do not completely understand what the ontology layer adds beyond good relational design and joins. This module gave me a test for that skepticism. If a system only stores and links what users entered, it is a database with good marketing. The ontology earns its name only where the system derives facts nobody entered, the way the transitive partOf example manufactures a new triple. That distinction is what I want to understand better, because it separates a knowledge representation from a storage layer.</p>
+        </div>
+
+        <div class="showcase-block">
+            <h2>Wikidata compared with DBpedia, and a small graph and ontology</h2>
+            <p>DBpedia is built by automatic extraction. It parses Wikipedia infoboxes, maps them onto a shared ontology, and publishes the result as RDF that can be queried with SPARQL. Its most common use is structured background knowledge for search, question answering, and natural language processing research. The strengths are scale, a consistent ontology, and tight linking into the wider Linked Open Data cloud. The limitations follow from the method: extraction errors flow straight into the graph, Wikipedia's coverage gaps and biases come with it, and the ontology is only as consistent as the infobox templates underneath it (Lehmann et al., 2015).</p>
+            <p>Wikidata is edited collaboratively by people and bots. Facts are statements about items, and a statement can carry qualifiers and references, so a value can say when it was true and where it came from. The data is CC0, and Wikidata feeds Wikipedia infoboxes and many external applications. It is multilingual and actively maintained, and it keeps provenance at the statement level. The other side of open editing is inconsistent modeling across topic areas and variable quality, and the statement model, with its qualifiers and ranks, is harder to query than plain triples (Vrande&#269;i&#263; and Kr&#246;tzsch, 2014).</p>
+            <p>For the three terms, here is a small ontology. The classes are Discipline, Agent, and Artifact. Discipline has the subclasses ComputerScience, ArtificialIntelligence, and SoftwareEngineering. Agent has the subclasses IntelligentAgent and SoftwareAgent, and Artifact has the subclasses SoftwareSystem and RepositoryMap. The relations are subfieldOf, which is transitive, studies, develops, generates, describes, and actsIn. One axiom ties the classes together: every SoftwareAgent is an Agent that acts in some environment, written in description logic as SoftwareAgent is a subclass of (Agent and exists actsIn.Environment).</p>
+            <p>And here is a small knowledge graph using that ontology, written as triples. It is the graph drawn at the top of this post:</p>
+            <div class="triples">(ArtificialIntelligence, subfieldOf, ComputerScience)<br>(SoftwareEngineering, subfieldOf, ComputerScience)<br>(ComputerScience, subfieldOf, Computing)<br>(ArtificialIntelligence, studies, Agent)<br>(SoftwareEngineering, develops, SoftwareSystem)<br>(VibeAgent, type, SoftwareSystem)<br>(VibeAgent, generates, RepositoryMap)<br>(RepositoryMap, describes, Repository)<br>(CAMEL, type, SoftwareAgent)<br>(CAMEL, actsIn, SimulatedEnvironment)</div>
+            <p>Because subfieldOf is transitive, the graph also implies (ArtificialIntelligence, subfieldOf, Computing) and (SoftwareEngineering, subfieldOf, Computing), even though those triples were never stored. The last four triples describe my own projects in the graph's vocabulary: Vibe Agent is a software system that generates a repository map, a map is an artifact that describes a repository, and CAMEL is a software agent acting in a simulated environment. I also built this graph and ontology in a Jupyter notebook that runs the transitivity and inheritance steps and draws the graph, linked below.</p>
+        </div>
+
+        <div class="showcase-block refs">
+            <h2>References</h2>
+            <p>Lehmann, J., et al. (2015). DBpedia: A large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web, 6(2), 167-195.</p>
+            <p>Poole, D. L., and Mackworth, A. K. (2023). Artificial Intelligence: Foundations of Computational Agents (3rd ed.). Cambridge University Press.</p>
+            <p>Vrande&#269;i&#263;, D., and Kr&#246;tzsch, M. (2014). Wikidata: A free collaborative knowledgebase. Communications of the ACM, 57(10), 78-85.</p>
+            <p>Wilkinson, M. D., et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3(1), 160018.</p>
+        </div>
+
+        <div class="showcase-block">
+            <h2>Links</h2>
+            <div class="showcase-links">
+                <a class="btn btn-primary" href="https://github.com/jamelski1/seng691-knowledge-graph/blob/main/seng691-knowledge-graph.ipynb" target="_blank" rel="noopener">Jupyter Notebook</a>
+                <a class="btn btn-outline" href="../projects/vibe-agent.html">Vibe Agent Showcase</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
