@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Agent is live | Jamel L. Lawson</title>
+    <meta name="description" content="Vibe Agent, a metadata layer that gives AI coding agents a shared architecture map of a repository, is now a hosted web app with a REST API and an MCP server.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+    </style>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main">
+    <div class="showcase-wrap">
+        <a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+
+        <div class="showcase-head">
+            <span class="research-status">Vibe Agent</span>
+            <h1 class="showcase-title">Vibe Agent is live</h1>
+            <p class="post-meta">November 30, 2026</p>
+            <p class="showcase-lede">My dissertation system now runs as a hosted web app with a public codebase, an API, and an MCP server, so other agents can use the map instead of just reading about it.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>Vibe Agent started as an idea in my dissertation work: AI coding agents arrive at a repository with a long context window and no durable memory, so every session reconstructs the architecture from the code in front of it. The reconstruction gets slower and less reliable as the codebase grows, and changes made by separate agents drift apart. Vibe Agent builds a metadata layer into the repository itself, an architecture map recording structure, dependencies, and provenance, so each agent starts from the same shared understanding.</p>
+            <p>That system is now running as a hosted web application. You sign in with Google or GitHub, add a public GitHub repository by its URL, and the app builds its map: the modules, the functions, and how they connect. Paste a branch URL and it tracks that branch instead of the default one, and the map refreshes on a timer when the branch moves. The maps live in a Postgres database rather than on the server&rsquo;s disk, so the tracked repositories and their maps survive redeploys, which I verified by forcing one and finding everything intact.</p>
+            <p>There is also a machine facing side. Personal API keys unlock a REST API for listing, adding, refreshing, and searching tracked repositories, and an MCP endpoint exposes eight tools, so a coding agent working in another tool can query the map directly while it works. I tested both end to end against the live site, including the refusal cases: no key and a bad key both get a clean 401.</p>
+            <p>The open question is whether the map actually helps, and that is an empirical question rather than a design preference. I am evaluating it the way I would want someone else to: the same tasks run with and without the map, across small local models and frontier cloud models, scored on unit tests with token usage recorded. The first full grid has run, and the early pattern is honest about limits. The map does not rescue a model that cannot do multi-file edits in the first place. Where a model is capable but loses track of a codebase&rsquo;s structure, the map starts to earn its keep. I will write up the full results once the analysis is done.</p>
+            <p>Access to the hosted instance is limited while the research is in progress, but the code is public and I am glad to walk anyone through the system on request.</p>
+        </div>
+
+        <div class="showcase-block">
+            <h2>Links</h2>
+            <div class="showcase-links">
+                <a class="btn btn-primary" href="https://vibe-agent-txgy.onrender.com" target="_blank" rel="noopener">Live App</a>
+                <a class="btn btn-outline" href="https://github.com/jamelski1/vibe-agent" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-outline" href="../projects/vibe-agent.html">Project Showcase</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
