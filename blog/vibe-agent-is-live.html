@@ -28,6 +28,9 @@
         .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
         .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
         .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -74,6 +77,11 @@
             <p class="post-meta">November 30, 2026</p>
             <p class="showcase-lede">My dissertation system now runs as a hosted web app with a public codebase, an API, and an MCP server, so other agents can use the map instead of just reading about it.</p>
         </div>
+
+        <figure class="post-figure">
+            <img src="../assets/blog-vibe-agent-docs.png" alt="Screenshot of the live Vibe Agent documentation site, with sections for the architecture map concepts, the hosted site, API keys, the REST API, and the MCP server">
+            <figcaption>The live Vibe Agent documentation, covering the architecture map, the hosted site, API keys, the REST API, and the MCP server.</figcaption>
+        </figure>
 
         <div class="showcase-block">
             <p>Vibe Agent started as an idea in my dissertation work: AI coding agents arrive at a repository with a long context window and no durable memory, so every session reconstructs the architecture from the code in front of it. The reconstruction gets slower and less reliable as the codebase grows, and changes made by separate agents drift apart. Vibe Agent builds a metadata layer into the repository itself, an architecture map recording structure, dependencies, and provenance, so each agent starts from the same shared understanding.</p>

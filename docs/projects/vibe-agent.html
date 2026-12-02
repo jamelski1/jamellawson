@@ -24,6 +24,9 @@
         .showcase-block ul li { font-size: 16px; color: var(--text-secondary); line-height: 1.7; padding-left: 16px; position: relative; margin-bottom: 8px; }
         .showcase-block ul li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--purple-mid); }
         .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -69,6 +72,11 @@
             <h1 class="showcase-title">Vibe Agent</h1>
             <p class="showcase-lede">A metadata layer built into a repository&rsquo;s file system that gives AI coding agents a shared architecture map of the codebase, so work done by separate agents over time stays consistent, reviewable, and testable.</p>
         </div>
+
+        <figure class="post-figure">
+            <img src="../assets/blog-vibe-agent-docs.png" alt="Screenshot of the live Vibe Agent documentation site, with sections for the architecture map concepts, the hosted site, API keys, the REST API, and the MCP server">
+            <figcaption>The live Vibe Agent site: documentation for the architecture map, the hosted app, its REST API, and the MCP server.</figcaption>
+        </figure>
 
         <div class="showcase-block">
             <h2>The problem</h2>

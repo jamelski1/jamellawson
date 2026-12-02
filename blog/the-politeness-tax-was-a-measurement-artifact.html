@@ -28,6 +28,9 @@
         .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
         .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
         .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -74,6 +77,11 @@
             <p class="post-meta">December 2, 2026</p>
             <p class="showcase-lede">A repeated claim says language models write worse code when prompts get longer and more polite. When I measured it carefully, the effect turned out to live in the grading pipeline, not in the model.</p>
         </div>
+
+        <figure class="post-figure">
+            <img src="../assets/blog-politeness-demo.png" alt="Screenshot of the Politeness Tax interactive demo page showing the full study results: under the naive extractor terse prompts pass at 73.4 percent and detailed prompts at 57.2 percent, while under the robust extractor both sit near 81 percent">
+            <figcaption>The interactive demo, showing the full study result: the same 1,336 replies, scored two ways.</figcaption>
+        </figure>
 
         <div class="showcase-block">
             <p>The claim goes like this: ask a model for code tersely and it does fine, but wrap the same request in a detailed, polite prompt and the code gets worse. It is an appealing finding, the kind that travels well, and versions of it show up in papers and posts about prompt engineering. It also has a practical consequence if true, because it would mean the natural way people write real requests is quietly costing them quality.</p>
