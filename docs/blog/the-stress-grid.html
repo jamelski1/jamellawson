@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The stress grid: what 70 harder runs showed | Jamel L. Lawson</title>
+    <meta name="description" content="The stress grid from my IS 809 final presentation of Vibe Agent: 70 of 72 planned runs of deliberately harder tasks across frontier, small, and local models, and where the metadata layer helps and where it cannot.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
+        .triples { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; color: var(--text-secondary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; line-height: 1.9; margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+        .refs p { font-size: 15px; margin-bottom: 8px; }
+    
+        .post-signoff { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .post-signoff .sig-name { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 20px; color: var(--ink); }
+        .post-signoff .sig-date { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1DZQ5LFC0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F1DZQ5LFC0');
+    </script>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main">
+    <div class="showcase-wrap">
+        <a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+
+        <div class="showcase-head">
+            <span class="research-status">IS 809 Final Presentation</span>
+            <h1 class="showcase-title">The stress grid: what 70 harder runs showed</h1>
+            <p class="post-meta">December 6, 2026</p>
+            <p class="showcase-lede">On December 3 I presented Vibe Agent as my final project for IS 809, Computational Methods. Of the twelve slides, this is the one I would keep if I could only keep one: the stress grid, the part of the evaluation where the tasks were made deliberately harder.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>The grid ran four harder task types against three classes of model, with the metadata layer and without it: a multi-file API change, a duplicate-code trap, a deep call-chain bug, and a cross-cutting change spread across 25 sites. Seventy-two runs were planned and 70 landed. Three of the recorded runs came back with zero tokens, which means the harness failed before the model ever saw the task, so those count as missing data and are excluded from the pass rates rather than scored as failures.</p>
+        </div>
+
+        <figure class="post-figure">
+            <img src="../assets/vibe-agent-stress-grid.png" alt="Slide 9 of the IS 809 final presentation deck: Result 3, the stress grid, showing the four task types and pass rates of 21 of 22 for the frontier model, 21 of 22 for the small model, and 9 of 23 for the local model">
+            <figcaption>Slide 9 of the final presentation deck, "vibe-agent-is809": the tasks, the pass rates, and the conclusion printed at the bottom.</figcaption>
+        </figure>
+
+        <div class="showcase-block">
+            <p>The headline is that capable models pass almost everything either way. The frontier model passed 21 of 22 valid runs and the small model passed 21 of 22. The local model, a qwen3:14b running on my own machine, passed 9 of 23. A map cannot close a gap that wide, and the grid does not pretend otherwise.</p>
+            <p>Where the layer did show an effect is the middle band, the tasks a model can almost do. On the duplicate-code trap, the local model passed 1 of 3 runs without the map and 2 of 3 with it, because the whole point of that task is finding the helper that already exists, and finding things is what a map is for. The grid also produced the first token saving, at medium scale: the frontier model on a medium repository used 317k input tokens with the map against 399k without it.</p>
+            <p>And where the layer cannot help, the grid says so plainly. On the multi-file change and on the cross-cutting change at 25 sites, the local model passed nothing, with the map or without it. The layer fixes orientation. It does not fix capability, and it does not fix scale.</p>
+            <p>The limitations sit on the next slide of the deck and I would rather keep them attached to the result than round them away: three runs per cell is a small sample, and Django may be inside the frontier models' training data, so the synthetic repositories carry the main claim. Seventy runs is evidence, not proof. It is, however, evidence collected the hard way, one held-out test at a time.</p>
+        </div>
+
+        <div class="showcase-block">
+            <h2>Links</h2>
+            <p><a href="../projects/vibe-agent.html">Vibe Agent project page</a>, with the live app and the documentation.</p>
+            <p><a href="https://github.com/jamelski1/vibe-agent">The Vibe Agent repository</a> on GitHub.</p>
+        </div>
+        <div class="post-signoff">
+            <div class="sig-name">Jamel L. Lawson</div>
+            <div class="sig-date">December 6, 2026</div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
