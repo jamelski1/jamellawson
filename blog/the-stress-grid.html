@@ -93,6 +93,12 @@
         </div>
 
         <div class="showcase-block">
+            <h2>What Vibe Agent is</h2>
+            <p>Start with the problem. A coding agent dropped into a large repository explores blindly. It reads files just to build context, re-derives structure that is already known, edits the wrong place, and duplicates code that already exists. On a small project that waste is cheap. At scale it dominates the cost and causes the failures.</p>
+            <p>Vibe Agent is my answer: a metadata layer stored inside the repository itself and maintained automatically as the code changes. The layer holds module maps that say how the codebase is organised, function indexes that say where each function lives, and duplicate detection that flags code which already exists. Any agent that opens the repository gets the architecture up front, as a map, instead of rediscovering it file by file. It runs as a hosted web app where users sign in and register their repositories, and external agents reach the same maps through a REST API and an MCP server, authenticated with personal API keys, with the data persisted in Postgres.</p>
+        </div>
+
+        <div class="showcase-block">
             <p>The grid ran four harder task types against three classes of model, with the metadata layer and without it: a multi-file API change, a duplicate-code trap, a deep call-chain bug, and a cross-cutting change spread across 25 sites. Seventy-two runs were planned and 70 landed. Three of the recorded runs came back with zero tokens, which means the harness failed before the model ever saw the task, so those count as missing data and are excluded from the pass rates rather than scored as failures.</p>
         </div>
 
