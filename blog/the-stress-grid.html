@@ -98,6 +98,11 @@
             <p>Vibe Agent is my answer: a metadata layer stored inside the repository itself and maintained automatically as the code changes. The layer holds module maps that say how the codebase is organised, function indexes that say where each function lives, and duplicate detection that flags code which already exists. Any agent that opens the repository gets the architecture up front, as a map, instead of rediscovering it file by file. It runs as a hosted web app where users sign in and register their repositories, and external agents reach the same maps through a REST API and an MCP server, authenticated with personal API keys, with the data persisted in Postgres.</p>
         </div>
 
+        <figure class="post-figure">
+            <img src="../assets/vibe-agent-map-slide.png" alt="Slide 3 of the IS 809 deck: Storing the map inside the code, showing the metadata map above the Vibe Agent engine and the raw code files, with module maps, function indexes, and duplicate detection">
+            <figcaption>Slide 3 of the deck: the map sits inside the repository, and any agent gets the architecture up front instead of rediscovering it file by file.</figcaption>
+        </figure>
+
         <div class="showcase-block">
             <p>The grid ran four harder task types against three classes of model, with the metadata layer and without it: a multi-file API change, a duplicate-code trap, a deep call-chain bug, and a cross-cutting change spread across 25 sites. Seventy-two runs were planned and 70 landed. Three of the recorded runs came back with zero tokens, which means the harness failed before the model ever saw the task, so those count as missing data and are excluded from the pass rates rather than scored as failures.</p>
         </div>
@@ -113,6 +118,11 @@
             <p>And where the layer cannot help, the grid says so plainly. On the multi-file change and on the cross-cutting change at 25 sites, the local model passed nothing, with the map or without it. The layer fixes orientation. It does not fix capability, and it does not fix scale.</p>
             <p>The limitations sit on the next slide of the deck and I would rather keep them attached to the result than round them away: three runs per cell is a small sample, and Django may be inside the frontier models' training data, so the synthetic repositories carry the main claim. Seventy runs is evidence, not proof. It is, however, evidence collected the hard way, one held-out test at a time.</p>
         </div>
+
+        <figure class="post-figure">
+            <img src="../assets/vibe-agent-orientation-slide.png" alt="Slide 10 of the IS 809 deck: Result 4, orientation not capability, with where the map helps (the duplicate-code trap improving from 1 of 3 to 2 of 3, and input tokens falling from 399k to 317k) and where it cannot (multi-file and 25-site changes at zero passes either way)">
+            <figcaption>Slide 10 of the deck: where the map helps, and where it cannot. It fixes orientation, not capability or scale.</figcaption>
+        </figure>
 
         <div class="showcase-block">
             <h2>Links</h2>
