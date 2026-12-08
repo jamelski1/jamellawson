@@ -91,6 +91,11 @@
             <p class="post-meta">December 8, 2026</p>
             <p class="showcase-lede">The final phase of our SENG 691 project, a playground for the CAMEL multi-agent framework: making it usable and measurable, with sessions that persist, runs you can watch and stop, and a way to grade what a team actually did.</p>
         </div>
+        <figure class="post-figure">
+            <img src="../assets/blog-camel-playground.png" alt="The CAMEL Playground start screen: a saved sessions sidebar, the task box asking what the agents should work on, the Settings and preflight accordions, and the Start button">
+            <figcaption>The Playground's start screen: saved sessions on the left, the task box, and Settings and the preflight check folded underneath.</figcaption>
+        </figure>
+
 
         <div class="showcase-block">
             <p>Our SENG 691 project, built with Jaspreet Kaur and Rediat Mulualem, is a playground for the CAMEL multi-agent framework. CAMEL lets you assemble teams of language model agents that talk to each other to get work done. The earlier phases got a basic team running in the browser. Phase 3, the final phase, is about making that usable and measurable: sessions that persist, runs you can watch and stop, and a way to grade what a team actually did.</p>
@@ -100,10 +105,20 @@
             <p>The enhancements came first. Sessions now persist instead of vanishing between visits. A run shows live progress, with controls to stop it, instead of a spinner and a hope. Model configuration gained preflight checks and automatic retry, so a bad setting or an empty balance is caught before the run starts rather than failing halfway through it.</p>
             <p>The first new feature is team configuration with a visual workflow. The core team is the CAMEL pair, and an orchestrator can propose up to two specialist agents for a task, so the team is assembled for the work instead of being fixed in advance.</p>
         </div>
+        <figure class="post-figure">
+            <img src="../assets/blog-camel-team-config.png" alt="Team configuration in the Playground Settings: the core pair, Task Owner and Expert Assistant, with their role prompts and model pickers, the workflow diagram drawn from those rows, and run options">
+            <figcaption>Team configuration in Settings: the core pair with their role prompts and models, the workflow diagram drawn from those rows, and the button that asks the orchestrator to suggest a team for the task.</figcaption>
+        </figure>
+
 
         <div class="showcase-block">
             <p>The second new feature is evaluation. The Playground now has an evaluation tab and a comparison runner, so the same task can be run under different team configurations and the results compared side by side. In one comparison, a revision task took the plain pair two turns and the orchestrated team one, because the specialist was added before the work started rather than after a failed pass.</p>
         </div>
+        <figure class="post-figure">
+            <img src="../assets/blog-camel-evaluation.png" alt="The Evaluation tab: saved session metrics by model and by team shape, pickers to compare two saved sessions, and the comparison runner set up as the core pair against the orchestrator's team">
+            <figcaption>The evaluation tab: session metrics by model and by team shape, a side by side comparison of two saved sessions, and the comparison runner set up as the core pair against the orchestrator's team.</figcaption>
+        </figure>
+
 
         <div class="showcase-block">
             <p>Live testing found the defects that matter, and I would rather list them than hide them. The orchestrator's stated reason for its team was cut off at 200 characters. A default context setting of 65,536 tokens made one provider refuse a run outright when the account balance was negative. Errors blended into the output until they were made red. The activity indicator kept spinning after a run was stopped, reporting work that was not happening, until it was rebuilt to name the agent actually replying and to settle into a real end state. Hosted sessions are also ephemeral in one hard way: a redeploy of the hosting service wipes the session store, which we found when a finished run vanished before we could read its dashboard.</p>
