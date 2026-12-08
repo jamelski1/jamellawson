@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 3: configurable teams and graded runs | Jamel L. Lawson</title>
+    <meta name="description" content="The final phase of our SENG 691 project, a playground for the CAMEL multi-agent framework: persistent sessions, configurable teams with an orchestrator, and an evaluation tab that grades runs and compares models.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
+        .triples { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; color: var(--text-secondary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; line-height: 1.9; margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+        .refs p { font-size: 15px; margin-bottom: 8px; }
+
+        .post-signoff { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .post-signoff .sig-name { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 20px; color: var(--ink); }
+        .post-signoff .sig-date { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1DZQ5LFC0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F1DZQ5LFC0');
+    </script>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main">
+    <div class="showcase-wrap">
+        <a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+
+        <div class="showcase-head">
+            <span class="research-status">SENG 691 Project Update</span>
+            <h1 class="showcase-title">Phase 3: configurable teams and graded runs</h1>
+            <p class="post-meta">December 8, 2026</p>
+            <p class="showcase-lede">The final phase of our SENG 691 project, a playground for the CAMEL multi-agent framework: making it usable and measurable, with sessions that persist, runs you can watch and stop, and a way to grade what a team actually did.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>Our SENG 691 project, built with Jaspreet Kaur and Rediat Mulualem, is a playground for the CAMEL multi-agent framework. CAMEL lets you assemble teams of language model agents that talk to each other to get work done. The earlier phases got a basic team running in the browser. Phase 3, the final phase, is about making that usable and measurable: sessions that persist, runs you can watch and stop, and a way to grade what a team actually did.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>The enhancements came first. Sessions now persist instead of vanishing between visits. A run shows live progress, with controls to stop it, instead of a spinner and a hope. Model configuration gained preflight checks and automatic retry, so a bad setting or an empty balance is caught before the run starts rather than failing halfway through it.</p>
+            <p>The first new feature is team configuration with a visual workflow. The core team is the CAMEL pair, and an orchestrator can propose up to two specialist agents for a task, so the team is assembled for the work instead of being fixed in advance.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>The second new feature is evaluation. The Playground now has an evaluation tab and a comparison runner, so the same task can be run under different team configurations and the results compared side by side. In one comparison, a revision task took the plain pair two turns and the orchestrated team one, because the specialist was added before the work started rather than after a failed pass.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>Live testing found the defects that matter, and I would rather list them than hide them. The orchestrator's stated reason for its team was cut off at 200 characters. A default context setting of 65,536 tokens made one provider refuse a run outright when the account balance was negative. Errors blended into the output until they were made red. The activity indicator kept spinning after a run was stopped, reporting work that was not happening, until it was rebuilt to name the agent actually replying and to settle into a real end state. Hosted sessions are also ephemeral in one hard way: a redeploy of the hosting service wipes the session store, which we found when a finished run vanished before we could read its dashboard.</p>
+        </div>
+
+        <div class="showcase-block">
+            <p>Phase 3 is due December 13, and the recorded demonstration is due December 9. What remains is the final report and the demo. The claim I would defend is narrow: configuring the team before the run, and grading the run afterwards, are worth more than a bigger model dropped into a fixed team.</p>
+        </div>
+        <div class="post-signoff">
+            <div class="sig-name">Jamel L. Lawson</div>
+            <div class="sig-date">December 8, 2026</div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
