@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress first, then diffuse: Rombach et al. in miniature | Jamel L. Lawson</title>
+    <meta name="description" content="Paper 1 in a 30 paper comprehensive exam series: Rombach et al. and latent diffusion, tested through the browser based Diffusion Lab.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
+        .triples { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; color: var(--text-secondary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; line-height: 1.9; margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+        .refs p { font-size: 15px; margin-bottom: 8px; }
+
+        .post-signoff { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .post-signoff .sig-name { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 20px; color: var(--ink); }
+        .post-signoff .sig-date { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1DZQ5LFC0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F1DZQ5LFC0');
+    </script>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main"><div class="showcase-wrap">
+<a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+<div class="showcase-head"><span class="research-status">Comprehensive Exam Series, Paper 1</span>
+<h1 class="showcase-title">Compress first, then diffuse: Rombach et al. in miniature</h1>
+<p class="post-meta">December 10, 2026</p><p class="showcase-lede">The first paper in my comprehensive exam series is Rombach et al. (2022), &quot;High-Resolution Image Synthesis with Latent Diffusion Models.&quot; I built Diffusion Lab to run the central idea at browser scale: compress a picture first, learn diffusion in the smaller latent space, and decode only at the end.</p>
+<p class="showcase-links" style="justify-content:center"><a href="https://diffusion-lab.onrender.com"><strong>Run Diffusion Lab</strong></a><a href="https://github.com/jamelski1/comps-papers/tree/rombach"><strong>Read the code</strong></a></p></div>
+<div class="showcase-block"><p>I am preparing for my comprehensive exams from a list of 30 papers in artificial intelligence and machine learning. This series is where I will work through that list in public, one paper at a time, and show the small project I used to test whether I understood the mechanism. Paper 1 was also the first paper I studied: Rombach et al. (2022), &quot;High-Resolution Image Synthesis with Latent Diffusion Models.&quot;</p></div><div class="showcase-block"><p>A diffusion model learns to reverse a gradual noising process. During training, the model sees data with a known amount of Gaussian noise added and learns to predict that noise. During generation, it starts from random noise and applies the learned correction again and again until a sample emerges. The problem Rombach and colleagues attacked was cost. A pixel space diffusion model has to run a large network repeatedly over every pixel, including fine detail that may barely matter to what the image means. The paper cites earlier powerful diffusion models that took hundreds of GPU days to train, and sampling was expensive because the network still had to be evaluated step by step.</p></div><div class="showcase-block"><p>Their answer was to separate compression from generation. First, train an autoencoder. Its encoder turns a color image into a smaller spatial latent representation, and its decoder reconstructs the image from that representation. Then freeze that stage and train the diffusion model on latents instead of pixels. The diffusion network is a time conditioned U-Net, so it still receives a two dimensional arrangement rather than an unordered list. At the end of sampling, one decoder pass turns the generated latent back into an image.</p></div><div class="showcase-block"><p>The compression rate is a real design choice, not a free win. Compress too little and the diffusion model still pays to model imperceptible detail. Compress too much and the autoencoder throws away information that no later model can recover. In the paper&#x27;s ImageNet and CelebA-HQ comparisons, spatial downsampling factors of 4 to 8 gave the best balance. Their autoencoder also used perceptual and patch based adversarial losses, with either a light KL penalty or vector quantization to keep the latent space from becoming arbitrarily scaled. That matters because ordinary pixel error alone tends to reward blurry averages.</p></div><div class="showcase-block"><p>The second major idea was general conditioning. The authors added cross-attention to the U-Net. A domain specific encoder turns an input such as a text prompt or a layout into tokens, and intermediate layers of the diffusion network attend to those tokens while predicting noise. This is what let the same basic model family cover text to image and layout to image work, while spatially aligned inputs such as semantic maps could instead be concatenated with the latent. Their text model had 1.45 billion parameters and trained on LAION-400M. On class conditional ImageNet, their guided LDM-4 reported an FID of 3.60 with 400 million parameters, compared with 4.59 for ADM-G at 608 million parameters in the paper&#x27;s table. Lower FID is better, although FID is still only one summary of sample quality and coverage.</p></div><div class="showcase-block"><p>My toy project is Diffusion Lab. You can run it at <a href="https://diffusion-lab.onrender.com">https://diffusion-lab.onrender.com</a> and read the code at <a href="https://github.com/jamelski1/comps-papers/tree/rombach">https://github.com/jamelski1/comps-papers/tree/rombach</a>. It uses 2,400 grayscale clothing pictures, 600 each of T-shirts, trousers, sneakers, and bags. Every picture is 14 by 14 pixels, or 196 numbers. Nothing is pretrained and nothing runs on a server during training. The browser trains both networks from random initial weights.</p></div><div class="showcase-block"><p>Step 1 is the intuition, and it happens in pixel space before any network is trained. A slider applies the forward process directly to one 14 by 14 picture: at a chosen step, a fixed schedule sets how much of the original signal remains and how much Gaussian noise is mixed in. In the screenshot, step 50 leaves about 78 percent of the signal variance, and the T-shirt is still recognizable under the static. Nothing here learns, and nothing is compressed. It is the same noising recipe the model later uses in latent space, shown on pixels only because pixels are what the eye can follow. The panel also says step 100 is pure static, which the code does not support. I will come back to that, because it turns out to matter for generation.</p></div><figure class="post-figure"><img src="../assets/blog-diffusion-lab-step1-forward-noise.png" alt="Diffusion Lab Step 1 forward process slider at step 50 of 100, a T-shirt still visible under added noise with 78 percent signal left"><figcaption>Step 1 of Diffusion Lab, the forward process in pixel space at step 50 of 100. About 78 percent of the signal variance remains, so the T-shirt is still visible under the added noise. No network has trained yet.</figcaption></figure><div class="showcase-block"><p>Step 2, the compressor, is a plain multilayer perceptron. The encoder goes from 196 inputs to 128 hidden units to a flat latent of 32 numbers. The decoder goes from 32 to 128 and back to 196 pixels. It trains only on mean squared reconstruction error. In the run shown here, I used the page&#x27;s maximum settings. After 12 epochs, the final epoch&#x27;s average training reconstruction error was 0.0066 on pixel values from 0 to 1. The reconstructions keep the broad shape and category, but they are visibly softer than the originals. That is the first stage bottleneck made visible.</p></div><figure class="post-figure"><img src="../assets/blog-diffusion-lab-compressor.png" alt="Diffusion Lab compressor trained for 12 epochs, with original clothing pictures above softer reconstructions from 32 latent numbers"><figcaption>Diffusion Lab after training the compressor for 12 epochs. Originals are on top and reconstructions from 32 numbers are below. The shapes survive, while texture and sharp edges do not.</figcaption></figure><div class="showcase-block"><p>In Step 3, after compression, the page encodes all 2,400 pictures and standardizes each of the 32 latent dimensions. A second multilayer perceptron becomes the denoiser. Its 44 inputs are the noisy latent, eight features describing the time step, and a four value one-hot class label. Two hidden layers of 160 units produce a prediction of the 32 noise values. Training picks a latent and a random step from 1 to 100, adds the scheduled noise, and grades the prediction by mean squared error. In this run, 18 epochs ended at 0.368. Predicting zero noise has an expected error of 1.0 because the added noise is standard Gaussian, so the network is learning substantially more than nothing. This is a training error, not a held out test score.</p></div><figure class="post-figure"><img src="../assets/blog-diffusion-lab-denoiser.png" alt="Diffusion Lab denoiser training curve falling below the zero prediction baseline to 0.368"><figcaption>The denoiser training curve after 18 epochs. The dashed line is the expected error from predicting no noise. The final training error in this run was 0.368.</figcaption></figure><div class="showcase-block"><p>Step 4 is generation. It starts with 32 standard Gaussian numbers and a selected class. The page runs 100 reverse steps, clips the implied clean latent to the range from negative 3 to 3 at each step for stability, then decodes the result. The screenshot should not be oversold. A few of the eight sneaker attempts have a horizontal shoe like shape. Others are blobs, and at least one drifts toward a shirt. The single large sample is not a convincing sneaker. A falling noise prediction error shows that the training task was learned better than the zero baseline. It does not by itself prove good samples, class control, or coverage of the data.</p></div><figure class="post-figure"><img src="../assets/blog-diffusion-lab-generation.png" alt="Diffusion Lab generation screen with reverse step frames and eight uneven sneaker attempts"><figcaption>One generated sample, its decoded states every ten reverse steps, and eight sneaker attempts. Some attempts are shoe like. Several are blurry or drift toward another category.</figcaption></figure><div class="showcase-block"><p>Checking the code also exposed a simplification that is probably hurting generation. The 100 step schedule moves beta linearly from 0.0001 to 0.02. Those values are much more familiar from a 1,000 step DDPM schedule. Over only 100 steps, the cumulative signal coefficient squared at the final step is about 0.364, meaning about 36 percent of the standardized latent&#x27;s variance is still signal in the forward process, so Step 1&#x27;s panel is wrong to call step 100 pure static. Generation nevertheless starts from pure standard Gaussian noise. The model is therefore asked to begin from a noisier state than the final training state it actually saw. Fixing the schedule, then measuring samples instead of judging a screenshot by eye, is the next honest improvement.</p></div><div class="showcase-block"><p>The distance from the paper is large. Rombach and colleagues preserved a spatial latent grid and used convolutional U-Nets. I flattened the picture into 32 numbers and used multilayer perceptrons, so my model has to relearn position without a convolutional inductive bias. Their autoencoder used perceptual, adversarial, and latent regularization terms. Mine uses pixel mean squared error alone. They conditioned through cross-attention over encoded text or layout tokens, and through concatenation for spatial inputs. Mine appends one class label, so it does not test general conditioning at all. They worked with color images, commonly at 256 by 256 in the main experiments, large datasets, guidance, and established samplers and metrics. I used 14 by 14 grayscale clothing, no held out evaluation, no FID, and a short DDPM style sampler with the schedule mismatch described above.</p></div><div class="showcase-block"><p>What the toy does support is narrower. I can explain and point to the two training stages, why the autoencoder is trained first, what the denoiser predicts, how time and class enter the network, why latent scale has to be controlled, and where information can be lost before diffusion even begins. I can also defend the central tradeoff in the paper: latent diffusion saves repeated work by moving generation into a smaller representation, but the quality ceiling now depends on that representation. I have not reproduced Rombach et al., and I would not claim to have mastered the paper from this project. I have a working miniature of its main separation of concerns, plus a concrete failure to investigate before the exam.</p></div><div class="showcase-block"><p>The live project is Diffusion Lab at <a href="https://diffusion-lab.onrender.com">https://diffusion-lab.onrender.com</a>. The code is at <a href="https://github.com/jamelski1/comps-papers/tree/rombach">https://github.com/jamelski1/comps-papers/tree/rombach</a>, and the growing set of comps projects is collected at <a href="https://comps-gallery.onrender.com">https://comps-gallery.onrender.com</a>.</p></div>
+<div class="post-signoff"><div class="sig-name">Jamel L. Lawson</div><div class="sig-date">December 10, 2026</div></div>
+</div></main>
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
