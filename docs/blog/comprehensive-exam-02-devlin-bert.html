@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hide the word, read both ways: Devlin et al. in miniature | Jamel L. Lawson</title>
+<link rel="canonical" href="https://jamellawson.com/blog/comprehensive-exam-02-devlin-bert.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hide the word, read both ways: Devlin et al. in miniature | Jamel L. Lawson">
+<meta property="og:description" content="Paper 2 in a 30-paper comprehensive exam series: BERT explained through BERT Lab, a tiny browser transformer that learns masked words and next sentences from 48 sentences.">
+<meta property="og:url" content="https://jamellawson.com/blog/comprehensive-exam-02-devlin-bert.html">
+<meta name="twitter:card" content="summary">
+    <meta name="description" content="Paper 2 in a 30-paper comprehensive exam series: BERT explained through BERT Lab, a tiny browser transformer that learns masked words and next sentences from 48 sentences.">
+    <link href="../main-stylesheet.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .navbar { background: rgba(13, 10, 26, 0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .showcase-main { position: relative; z-index: 1; padding: 150px 0 90px; }
+        .showcase-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+        .showcase-head { text-align: center; margin-bottom: 48px; }
+        .showcase-title { font-family: var(--font-heading); font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin: 18px 0 16px; background: linear-gradient(135deg, #e9d5ff 0%, var(--purple-light) 50%, var(--purple-mid) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .showcase-lede { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .showcase-block { margin-bottom: 44px; }
+        .showcase-block h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+        .showcase-block p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+        .showcase-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .post-meta { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 10px; }
+        .blog-list { display: flex; flex-direction: column; gap: 22px; }
+        .blog-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; padding: 26px 28px; background: rgba(255,255,255,0.03); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .blog-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+        .blog-card h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 8px 0 10px; }
+        .blog-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+        .blog-card .post-meta { margin-top: 0; }
+        .post-figure { margin: 0 0 44px; }
+        .post-figure img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border-color); }
+        .post-figure figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; margin-top: 10px; line-height: 1.6; }
+        .triples { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; color: var(--text-secondary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; line-height: 1.9; margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+        .refs p { font-size: 15px; margin-bottom: 8px; }
+
+        .post-signoff { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .post-signoff .sig-name { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 20px; color: var(--ink); }
+        .post-signoff .sig-date { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1DZQ5LFC0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F1DZQ5LFC0');
+    </script>
+</head>
+<body>
+
+<!-- Animated Clouds Background -->
+<div class="clouds-container" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">JL</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../index.html#consulting">Services</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="showcase-main"><div class="showcase-wrap">
+<a class="back-link" href="../blog.html">&larr; Back to Blog</a>
+<div class="showcase-head"><span class="research-status">Comprehensive Exam Series, Paper 2</span>
+<h1 class="showcase-title">Hide the word, read both ways: Devlin et al. in miniature</h1>
+<p class="post-meta">December 21, 2026</p><p class="showcase-lede">Paper 2 in my comprehensive exam series is Devlin et al. (2018), &quot;BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.&quot; I built BERT Lab to run the central idea at browser scale: hide some words, force the model to recover them from both sides at once, and watch a tiny transformer learn from 48 sentences.</p>
+<p class="showcase-links" style="justify-content:center"><a href="https://bert-lab.onrender.com"><strong>Run BERT Lab</strong></a><a href="https://github.com/jamelski1/comps-papers/tree/bert"><strong>Read the code</strong></a></p></div>
+<div class="showcase-block"><p>I am preparing for my comprehensive exams from a list of 30 papers in artificial intelligence and machine learning. This series is where I work through that list in public, one paper at a time, and show the small project I used to test whether I understood the mechanism. Paper 1 was Rombach et al. and latent diffusion. Paper 2 is Devlin et al. (2018), &quot;BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.&quot;</p></div><div class="showcase-block"><p>The problem BERT attacked is easy to state and hard to escape. A standard language model reads left to right, so when it represents a word, it has only seen the words before it. That is fine for generating the next word, but it throws away the right side of the sentence, and the right side often decides what a word means. The obvious fix, letting every word look at every other word in both directions, breaks ordinary language modeling, because a word could simply see itself and copy the answer. Earlier systems worked around this by training one left to right model and one right to left model and gluing their representations together, which the paper calls shallow bidirection. Devlin and colleagues wanted one deep network where left and right context mix in every layer.</p></div><div class="showcase-block"><p>Their answer was to change the training game. In masked language modeling, about 15 percent of the input pieces are chosen at random for prediction, and the model must name the original piece using the context on both sides. A chosen piece is replaced by a special [MASK] token 80 percent of the time, swapped for a random piece 10 percent of the time, and left unchanged 10 percent of the time. That 80/10/10 split exists because [MASK] never appears when the model is later fine-tuned on a real task, so the model cannot learn to only pay attention when it sees a mask. Only the chosen pieces are predicted, rather than the whole input being reconstructed, which makes each training example carry less signal but lets the representation be genuinely bidirectional.</p></div><div class="showcase-block"><p>The second game is next sentence prediction. The input can pack two sentences into one sequence, separated by [SEP] tokens, with a [CLS] token at the front whose final vector speaks for the whole pair. Half the time the second sentence really follows the first, and half the time it is a random sentence from the corpus, and the [CLS] vector has to say which. Underneath both games, each input piece enters the network as a sum of three learned vectors, one for the piece itself, one for its position, and one for which sentence it sits in. The pieces themselves come from a WordPiece vocabulary of about 30,000 entries, so common words stay whole and rare words split into smaller known pieces instead of becoming unknown.</p></div><div class="showcase-block"><p>BERT was pre-trained on the BooksCorpus and English Wikipedia, about 800 million and 2,500 million words, and then fine-tuned per task with only a small output layer added. BERT base has 12 layers, a hidden size of 768, 12 attention heads, and 110 million parameters. BERT large has 24 layers, a hidden size of 1024, 16 heads, and 340 million parameters. The results were the headline: a GLUE score of 80.5, MultiNLI accuracy of 86.7 percent, and SQuAD v1.1 test F1 of 93.2. The ablation I keep coming back to is the left to right control. Trained the old way, without next sentence prediction, the same architecture scored 77.8 F1 on SQuAD development data, against 88.5 for the full BERT base. That gap is the paper&#x27;s argument in one number, because question answering is exactly where right side context should matter.</p></div><div class="showcase-block"><p>My toy project is BERT Lab. You can run it at <a href="https://bert-lab.onrender.com">https://bert-lab.onrender.com</a> and read the code at <a href="https://github.com/jamelski1/comps-papers/tree/bert">https://github.com/jamelski1/comps-papers/tree/bert</a>. It trains a real transformer encoder in the browser, from random initial weights, with nothing pretrained and nothing running on a server. The corpus is 48 short sentences arranged as 8 little documents of 6 sentences each, 366 words in total. The model has 2 layers, 2 attention heads, a width of 32 numbers, and 29,602 parameters. Its WordPiece-style vocabulary has 352 pieces, built from those 48 sentences plus common suffixes and single letters, and the longest input it accepts is 22 pieces.</p></div><div class="showcase-block"><p>Step 1 is the tokenizer, and it needs no training. In the screenshot I typed a sentence pair, and the page chopped it into 17 pieces plus the [CLS] and [SEP] markers, blue for sentence A and orange for sentence B. The word learning splits into learn and ##ing, which is the mechanism working as intended. The honest quirk is that is also splits, into i and ##s, because the word is never appears in my 48 sentences, so the tiny vocabulary never learned it as one piece. Real BERT&#x27;s vocabulary was built from billions of words, so this failure is mostly a scale artifact, but it taught me something the paper states quietly: the vocabulary is part of the model, and whatever it cannot represent cleanly, the network has to work around.</p></div><figure class="post-figure"><img src="../assets/blog-bert-lab-tokenizer.png" alt="BERT Lab Step 1 tokenizer splitting a sentence pair into pieces, with learning split into learn and ##ing and is split into i and ##s"><figcaption>Step 1 of BERT Lab, the tokenizer splitting a sentence pair into 17 pieces. Learning becomes learn plus ##ing, and is splits into i plus ##s because that word never appears in the 48 training sentences.</figcaption></figure><div class="showcase-block"><p>Step 2 is training, and it plays both of the paper&#x27;s games at once. Each epoch builds 128 examples: the 48 single sentences for masked word prediction, plus 80 sentence pairs, 40 true continuations and 40 random pairings, which also carry masked pieces. Masking follows the paper&#x27;s recipe, about 15 percent of pieces chosen, then the 80/10/10 replacement split. In the run shown here I used the page&#x27;s default 100 epochs. The final epoch reached 78.6 percent masked word accuracy across 252 masked targets, against about 0.3 percent for guessing a piece at random from the 352 piece vocabulary, and 85.0 percent next sentence accuracy across the 80 pairs, against 50 percent for a coin flip. Those are training accuracies on sentences the model has seen 100 times, not held-out scores, and the page seeds itself from the clock, so your exact numbers will move around from run to run.</p></div><figure class="post-figure"><img src="../assets/blog-bert-lab-training.png" alt="BERT Lab Step 2 after 100 training epochs, masked word accuracy 78.6 percent and next sentence accuracy 85.0 percent"><figcaption>Step 2 of BERT Lab after 100 epochs. Masked word accuracy reached 78.6 percent and next sentence accuracy reached 85.0 percent in the final epoch, both measured on the training sentences themselves.</figcaption></figure><div class="showcase-block"><p>Step 3 plays the masked word game live. I clicked the word laptop in &quot;the student opens her laptop in the morning,&quot; the page replaced it with [MASK], and the model put laptop first at 93.0 percent, with in a distant second at 5.8 percent. The useful thing to notice is what the model could use: opens her on the left and in the morning on the right, both at once, in every layer. That is the whole reason BERT exists. The caveat is just as important. This sentence is in the training corpus, so the model may be remembering as much as reasoning, and a 93 percent score on a memorized sentence proves much less than the same score on a sentence it had never seen.</p></div><figure class="post-figure"><img src="../assets/blog-bert-lab-mask-prediction.png" alt="BERT Lab Step 3 with laptop hidden behind [MASK], the model ranking laptop first at 93.0 percent"><figcaption>Step 3 of BERT Lab with laptop hidden behind [MASK]. The model ranks laptop first at 93.0 percent, using context from both sides of the mask.</figcaption></figure><div class="showcase-block"><p>Step 4 looks inside attention for the sentence &quot;the old library stands near the city park,&quot; layer 1, head 1. Each row is one piece handing out one unit of attention across all the pieces, itself included, and the percentages in a row sum to 100. Some cells look almost grammatical: library spends 54 percent on stands, stands spends 52 percent back on library, and city spends 63 percent on library. Then the [CLS] row spends 99 percent on park, which is a good warning against reading attention weights as explanations. The grid shows where information was routed in this head, not why the model believes anything, and a single head in a two-layer toy is the smallest possible window into that routing.</p></div><figure class="post-figure"><img src="../assets/blog-bert-lab-attention.png" alt="BERT Lab Step 4 attention heatmap, layer 1 head 1, for the old library sentence"><figcaption>Step 4 of BERT Lab, layer 1, head 1 attention for the library sentence. Library and stands attend strongly to each other, while the [CLS] row puts 99 percent on park.</figcaption></figure><div class="showcase-block"><p>Step 5 is the next sentence game. I asked whether &quot;he adds water and a little salt&quot; follows &quot;the chef washes the rice in a big pot,&quot; a true continuation from the same little document, and the [CLS] vector said 88.3 percent. In the same run, pairing the chef sentence with a random sentence about a boat on the water scored 15.8 percent. That separation is what the second game is for: the [CLS] position has to summarize a relationship between two sentences, not just the words inside one, which is the shape of question answering and inference tasks downstream.</p></div><figure class="post-figure"><img src="../assets/blog-bert-lab-next-sentence.png" alt="BERT Lab Step 5 next sentence prediction giving 88.3 percent for a true continuation"><figcaption>Step 5 of BERT Lab asking whether the salt sentence follows the rice sentence. The model says 88.3 percent, and it is a true continuation from the same document.</figcaption></figure><div class="showcase-block"><p>The distance from the paper is large, and it is worth putting numbers on it. BERT base has about 3,700 times as many parameters as my toy, 110 million against 29,602. The paper pre-trained on about 3.3 billion words; I trained on 366, so their corpus was roughly nine million times larger. Their model accepted sequences up to 512 tokens, although most pre-training used 128 tokens and only the final 10 percent of steps used 512; mine stop at 22 pieces. Their vocabulary held about 30,000 pieces learned from a large corpus; mine holds 352 pieces assembled from the training sentences themselves, which is why a common word like is can fall apart. Their pre-training ran 1,000,000 steps at a batch size of 256 sequences on 16 Cloud TPUs over 4 days. Mine ran 100 epochs of 128 examples in about 76 seconds in a browser tab. Most importantly, the lab stops at pre-training. There is no fine-tuning step, no downstream task, and no held-out evaluation, so nothing here tests the paper&#x27;s actual claim that these representations transfer.</p></div><div class="showcase-block"><p>What the toy does support is narrower. I can explain and point to the masking objective, why the 80/10/10 split exists, how [CLS] and [SEP] let one sequence carry a sentence pair, why the input is a sum of token, position, and segment vectors, and how an attention row can spend weight on pieces to the right. I can also defend the central tradeoff: masking buys deep bidirection, and the price is a mismatch between pre-training, where masks exist, and fine-tuning, where they do not, plus a training signal that only grades about 15 percent of the pieces in each sequence. I have not reproduced Devlin et al., and I would not claim to have mastered the paper from this project. I have a working miniature of its two training games, small enough that its memorization is visible, which is its own kind of lesson.</p></div><div class="showcase-block"><p>The live project is BERT Lab at <a href="https://bert-lab.onrender.com">https://bert-lab.onrender.com</a>. The code is at <a href="https://github.com/jamelski1/comps-papers/tree/bert">https://github.com/jamelski1/comps-papers/tree/bert</a>, and the growing set of comps projects is collected at <a href="https://comps-gallery.onrender.com">https://comps-gallery.onrender.com</a>.</p></div>
+<div class="post-signoff"><div class="sig-name">Jamel L. Lawson</div><div class="sig-date">December 21, 2026</div></div>
+</div></main>
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Jamel L. Lawson. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+    }
+</script>
+</body>
+</html>
